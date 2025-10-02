@@ -1,0 +1,45 @@
+io:
+  - ".*__libc_sendmsg.*"
+  - ".*__libc_recvmsg.*"
+  - ".*__recvmmsg.*"
+  - ".*__sys_sendmsg_.*"
+  - ".*tcp_sendmsg.*"
+  - ".*__libc_sendto.*"
+  - ".*__libc_recvfrom.*"
+  - ".*sock_write.*"
+  - ".*net.*UDPConn.*writeMsg.*" # net/udpsock_posix.go
+crypto:
+  - ".*EVP_AEAD_CTX_seal_scatter.*" # boringssl
+  - ".*AEAD_CTX_open.*" # boringssl
+  - ".*UnpackShortHeader.*" # quic-go
+  - ".*encryptPacket.*" # quic-go
+  - ".*aeshash.*"
+  - ".*gcm_seal_scatter.*"
+  - ".*quiche::packet::encrypt_pkt.*"
+  - ".*quiche::packet::decrypt_pkt.*"
+  - ".*quiche::packet::decrypt_hdr.*"
+  - ".*EVP_Decrypt.*"
+  - ".*EVP_Encrypt.*"
+  - ".*picoquic_protect_packet.*"
+  - ".*picoquic_remove_header_protection.*"
+  - ".*picoquic_remove_packet_protection.*"
+  - ".*gcm_gmult_clmul.*" # boringssl
+  - ".*ring.*aes_new_mask.*" # ring
+  - ".*ring.*aes_hw_encrypt.*" # ring
+  - ".*aes_hw_encrypt.*"
+  - ".*aesni_gcm_encrypt.*"
+  - ".*aesni_gcm_decrypt.*"
+time:
+  - ".*time.Now.*"
+  - ".*clock_gettime.*"
+frame_sort:
+  - ".*frame_sorter.*" # generic
+  - ".*frameSorter.*" # quic-go
+  - ".*quiche.*RecvBuf.*" # cloudflare quiche
+alloc:
+  - ".*alloc.*" # generic
+  - ".*runtime.newobject.*" # go
+mem:
+  - ".*memmove.*"
+  - ".*CopyBuffer.*"
+  - ".*memset_avx2_unaligned_erms.*"
